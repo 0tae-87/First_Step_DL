@@ -121,7 +121,7 @@ def update(frame):
         losses = opt.losses
         if frame < len(history):
             lines[i].set_data(history[:frame+1, 0], history[:frame+1, 1])
-            points[i].set_data(history[frame, 0], history[frame, 1])
+            points[i].set_data([history[frame, 0]], [history[frame, 1]])
             points[i].set_color(lines[i].get_color())  # ✅ 경로와 색 일치
             loss_lines[i].set_data(range(frame+1), losses[:frame+1])
     return lines + points + loss_lines + [step_display]

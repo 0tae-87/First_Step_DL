@@ -141,8 +141,8 @@ def update(frame):
             z = [beale(p) for p in history[:frame+1]]
             lines[i].set_data(x, y)
             lines[i].set_3d_properties(z)
-            points[i].set_data(history[frame, 0], history[frame, 1])
-            points[i].set_3d_properties(beale(history[frame]))
+            points[i].set_data([history[frame, 0]], [history[frame, 1]])
+            points[i].set_3d_properties([beale(history[frame])])
             points[i].set_color(lines[i].get_color()) # 동일한 색상 사용
             loss_lines[i].set_data(range(frame+1), losses[:frame+1])
     return lines + points + loss_lines + [step_text]
